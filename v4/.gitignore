@@ -2,3 +2,5 @@ node_modules/
 dist/
 android/.gradle/
 android/local.properties
+
+public/legacy/
