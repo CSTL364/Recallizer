@@ -1,6 +1,6 @@
 {
   "name": "recallizer-v4",
-  "version": "4.0.0-alpha.2",
+  "version": "4.0.0-alpha.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,8 @@
   "dependencies": {
     "@capacitor/core": "^7.0.0",
     "@capacitor/app": "^7.0.0",
-    "svelte": "^5.0.0"
+    "svelte": "^5.0.0",
+    "@capgo/capacitor-updater": "^7.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",
