@@ -1,4 +1,4 @@
-const CACHE='recallizer-v3.1.2';
+const CACHE='recallizer-v3.1.3';
 const ASSETS=['./','./index.html','./data.js','./audio.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('recallizer-')&&k!==CACHE&&k!=='recallizer-audio').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
