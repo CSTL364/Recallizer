@@ -1,0 +1,13 @@
+import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const out=fileURLToPath(new URL('../public/legacy/',import.meta.url));
+await mkdir(out,{recursive:true});
+for(const name of ['data.js','math.js','audio.js','icon-192.png','icon-512.png','icon-maskable.png'])await copyFile(path.join(root,name),path.join(out,name));
+let html=await readFile(path.join(root,'index.html'),'utf8');
+html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replaceAll('3.5.13-beta','4.0.0-alpha.2');
+html=html.replace("if('serviceWorker' in navigator && location.protocol!=='file:'){","if(false){").replace('Updates unavailable on this local HTTP connection.','Application updates are delivered through the v4 build.');
+html=html.replace('function setPage(p){','function setPage(p){if(window.nativeNavigation&&!bootingRecall&&!restoringPage&&nativePages.at(-1)!==p)nativePages.push(p);').replace('if(!bootingRecall&&!restoringPage&&history.state?.recallizerPage!==p)','if(!window.nativeNavigation&&!bootingRecall&&!restoringPage&&history.state?.recallizerPage!==p)').replace('if(!bootingRecall&&!restoringPage&&!history.state?.recallizerSession)','if(!window.nativeNavigation&&!bootingRecall&&!restoringPage&&!history.state?.recallizerSession)');
+html=html.replace('let restoringPage=false;','let restoringPage=false;const nativePages=["home"];window.nativeNavigation=new URLSearchParams(location.search).has("native");window.recallizerNativeBack=function(){let d=document.querySelector("dialog[open]");if(d){if(d.querySelector("[data-stay]"))d.querySelector("[data-stay]").click();else d.close();return false}let math=document.getElementById("mathPage"),exit=!math.hidden&&math.querySelector(".session-exit");if(exit){exit.click();return false}if(!app.hidden&&app.classList.contains("active-session")&&!app.querySelector(".completion-card")){exitRecallSession();return false}if(nativePages.length>1){nativePages.pop();restorePage(nativePages.at(-1));return false}return page==="home"};');
+await writeFile(path.join(out,'index.html'),html);
