@@ -1,1 +1,30 @@
-{"name": "Recallizer", "short_name": "Recallizer", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#f7f8f5", "theme_color": "#28775e", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "name": "Recallizer",
+  "short_name": "Recallizer",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14191e",
+  "theme_color": "#526d82",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./index.html",
+  "description": "Memorize Quran verses and custom study collections using the 3\u20132\u20131 read, recall and perfect method.",
+  "orientation": "portrait"
+}
