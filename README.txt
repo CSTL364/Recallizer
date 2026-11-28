@@ -4,3 +4,5 @@ Replace existing files, commit and push. Keep the same site URL and localStorage
 Version 1.2: redesigned library and study UI. Existing storage keys retained.
 
  v1.3: Appearance settings: Light, Dark, System. Header toggle switches light/dark.
+
+Version 1.4: navigation, dashboard, progress page, Arabic size and color cues. Existing storage keys retained. Quran text unchanged; verify with mushaf.
