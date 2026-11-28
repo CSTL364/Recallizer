@@ -1,1 +1,1 @@
-Recallizer v2.0 — Native-style overhaul. Replace existing site files and deploy. Existing storage keys retained. Pull-to-refresh disabled using overscroll-behavior. Update activation prompts for reload. Test on Android; existing old worker may reload once during migration.
+Recallizer v3.0.0 — Focus layout and soft recall blur. Replace existing site files and deploy. Existing progress keys retained. Test rendering and touch interaction on Android.
