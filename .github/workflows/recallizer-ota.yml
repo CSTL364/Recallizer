@@ -1,0 +1,42 @@
+name: Recallizer OTA
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: recallizer-ota
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v4-svelte
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        working-directory: v4
+        env:
+          VITE_OTA_PUBLIC_KEY: ${{ vars.OTA_PUBLIC_KEY }}
+        run: |
+          test -n "$VITE_OTA_PUBLIC_KEY"
+          npm install
+          npm run build
+          cd dist
+          zip -qr ../../bundle.zip .
+      - name: Sign manifest
+        env:
+          OTA_PRIVATE_KEY: ${{ secrets.OTA_PRIVATE_KEY }}
+          OTA_PUBLIC_KEY: ${{ vars.OTA_PUBLIC_KEY }}
+          SEQUENCE: ${{ github.run_number }}
+        run: |
+          node v4/scripts/sign-ota.mjs
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view recallizer-v4-ota >/dev/null 2>&1 || gh release create recallizer-v4-ota --target v4-svelte --title "Recallizer OTA" --prerelease
+          gh release upload recallizer-v4-ota bundle.zip --clobber
+          gh release upload recallizer-v4-ota manifest.json --clobber
