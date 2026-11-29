@@ -26,7 +26,7 @@ export async function checkUpdate(idle:()=>boolean,status:(s:string)=>void){
  if(current.bundle.version===m.version||m.version===__APP_VERSION__||m.sequence<=Number(localStorage.getItem('recallizer-ota-sequence')||0)) {status('Up to date.');return;}
  status('Downloading update…');
  const bundle=await CapacitorUpdater.download({url:m.url,version:m.version,checksum:m.checksum});
- pending=bundle.id;localStorage.setItem('recallizer-ota-sequence',String(m.sequence));
+ pending=bundle.id;
  status('Update ready; waiting for Home.');
  if(idle()){await CapacitorUpdater.set({id:pending});pending=undefined}
  }catch(e){status('Update unavailable; will retry.');console.warn('OTA',e)}finally{busy=false}
