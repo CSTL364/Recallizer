@@ -1,6 +1,7 @@
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
-const endpoint='https://api.github.com/repos/CSTL364/Recallizer/releases/tags/recallizer-v4-ota';
+const tag=import.meta.env.VITE_OTA_CHANNEL==='public'?'recallizer-v4-public-ota':'recallizer-v4-ota';
+const endpoint='https://api.github.com/repos/CSTL364/Recallizer/releases/tags/'+tag;
 const abi=1;
 let busy=false, pending:string|undefined;
 function newer(candidate:string,installed:string){
@@ -23,7 +24,7 @@ export async function checkUpdate(idle:()=>boolean,status:(s:string)=>void){
  // Fail closed until a release signing key is provisioned.
  const key=import.meta.env.VITE_OTA_PUBLIC_KEY;
  if(!key){status('OTA signing key not configured.');return;}
- if(m.abi!==abi||!Number.isSafeInteger(m.sequence)||m.sequence<=0||!/^4\.\d+\.\d+-alpha\.\d+$/.test(m.version)||!/^https:\/\/github\.com\/CSTL364\/Recallizer\/releases\/download\//.test(m.url)||! /^[a-f0-9]{64}$/.test(m.checksum))return;
+ if(m.abi!==abi||!Number.isSafeInteger(m.sequence)||m.sequence<=0||!/^4\.\d+\.\d+-alpha\.\d+$/.test(m.version)||m.url!=='https://github.com/CSTL364/Recallizer/releases/download/'+tag+'/bundle.zip'||! /^[a-f0-9]{64}$/.test(m.checksum))return;
  const payload=JSON.stringify([m.abi,m.sequence,m.version,m.url,m.checksum]);
  const pub=await crypto.subtle.importKey('spki',Uint8Array.from(atob(key),c=>c.charCodeAt(0)),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',pub,Uint8Array.from(atob(m.signature),c=>c.charCodeAt(0)),new TextEncoder().encode(payload)))throw Error('Invalid update signature');
