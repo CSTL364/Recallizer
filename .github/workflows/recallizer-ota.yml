@@ -1,6 +1,13 @@
 name: Recallizer OTA
 on:
   workflow_dispatch:
+    inputs:
+      channel:
+        description: Update channel
+        type: choice
+        options: [dev, public]
+        default: dev
+        required: true
 permissions:
   contents: write
 concurrency:
@@ -19,6 +26,7 @@ jobs:
       - name: Build
         working-directory: v4
         env:
+          VITE_OTA_CHANNEL: ${{ inputs.channel }}
           VITE_OTA_PUBLIC_KEY: ${{ vars.OTA_PUBLIC_KEY }}
         run: |
           test -n "$VITE_OTA_PUBLIC_KEY"
@@ -30,13 +38,17 @@ jobs:
         env:
           OTA_PRIVATE_KEY: ${{ secrets.OTA_PRIVATE_KEY }}
           OTA_PUBLIC_KEY: ${{ vars.OTA_PUBLIC_KEY }}
+          OTA_CHANNEL: ${{ inputs.channel }}
           SEQUENCE: ${{ github.run_number }}
         run: |
           node v4/scripts/sign-ota.mjs
       - name: Publish
         env:
+          OTA_CHANNEL: ${{ inputs.channel }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view recallizer-v4-ota >/dev/null 2>&1 || gh release create recallizer-v4-ota --target v4-svelte --title "Recallizer OTA" --prerelease
-          gh release upload recallizer-v4-ota bundle.zip --clobber
-          gh release upload recallizer-v4-ota manifest.json --clobber
+          tag=recallizer-v4-ota
+          if [ "$OTA_CHANNEL" = public ]; then tag=recallizer-v4-public-ota; fi
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target v4-svelte --title "Recallizer OTA ($OTA_CHANNEL)" --prerelease
+          gh release upload "$tag" bundle.zip --clobber
+          gh release upload "$tag" manifest.json --clobber
