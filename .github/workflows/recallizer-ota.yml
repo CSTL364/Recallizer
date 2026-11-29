@@ -8,6 +8,10 @@ on:
         options: [dev, public]
         default: dev
         required: true
+      downgrade_test:
+        description: Publish older Alpha 8 for dev-only test
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -17,9 +21,12 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - name: Guard test channel
+        if: inputs.downgrade_test && inputs.channel != 'dev'
+        run: exit 1
       - uses: actions/checkout@v4
         with:
-          ref: v4-svelte
+          ref: ${{ inputs.downgrade_test && '35ea99fdaaa1839a20d31a9a3c4d36698eb7bfbf' || 'v4-svelte' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
