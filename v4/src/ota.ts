@@ -3,6 +3,11 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 const endpoint='https://api.github.com/repos/CSTL364/Recallizer/releases/tags/recallizer-v4-ota';
 const abi=1;
 let busy=false, pending:string|undefined;
+function newer(candidate:string,installed:string){
+ const parse=(v:string)=>/^4\.(\d+)\.(\d+)-alpha\.(\d+)$/.exec(v)?.slice(1).map(Number);
+ const a=parse(candidate),b=parse(installed);if(!a||!b)return false;
+ for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]>b[i]}return false;
+}
 export async function checkUpdate(idle:()=>boolean,status:(s:string)=>void){
  if(!Capacitor.isNativePlatform()||busy)return;
  busy=true;
@@ -23,7 +28,7 @@ export async function checkUpdate(idle:()=>boolean,status:(s:string)=>void){
  const pub=await crypto.subtle.importKey('spki',Uint8Array.from(atob(key),c=>c.charCodeAt(0)),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',pub,Uint8Array.from(atob(m.signature),c=>c.charCodeAt(0)),new TextEncoder().encode(payload)))throw Error('Invalid update signature');
  const current=await CapacitorUpdater.current();
- if(current.bundle.version===m.version||m.version===__APP_VERSION__||m.sequence<=Number(localStorage.getItem('recallizer-ota-sequence')||0)) {status('Up to date.');return;}
+ if(current.bundle.version===m.version||!newer(m.version,__APP_VERSION__)||m.sequence<=Number(localStorage.getItem('recallizer-ota-sequence')||0)) {status('Up to date.');return;}
  status('Downloading update…');
  const bundle=await CapacitorUpdater.download({url:m.url,version:m.version,checksum:m.checksum});
  pending=bundle.id;
