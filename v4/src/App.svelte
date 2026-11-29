@@ -10,7 +10,7 @@ function loaded(){if(!native)return;const child=frame.contentWindow as any;if(ty
 function tick(){if(!ready)return;const child=frame?.contentWindow as any;void checkUpdate(()=>child?.recallizerOTAIdle?.()===true,(s)=>{const el=child?.document.getElementById('updateStatus');if(el)el.textContent=s})}
 const native=Capacitor.isNativePlatform();
 const src='./legacy/index.html'+(native?'?native=1':'');
-onMount(()=>{const listener=native?App.addListener('backButton',()=>{const child=frame?.contentWindow as (Window & {recallizerNativeBack?:()=>boolean})|null;if(child?.recallizerNativeBack?.())void App.exitApp()}):null;const interval=native?setInterval(tick,30000):undefined;return()=>{clearInterval(interval);void listener?.then(h=>h.remove())}});
+onMount(()=>{const listener=native?App.addListener('backButton',()=>{const child=frame?.contentWindow as (Window & {recallizerNativeBack?:()=>boolean})|null;if(child?.recallizerNativeBack?.())void App.exitApp()}):null;const interval=native?setInterval(tick,300000):undefined;return()=>{clearInterval(interval);void listener?.then(h=>h.remove())}});
 </script>
 <iframe bind:this={frame} {src} onload={loaded} title="Recallizer learning workspace"></iframe>
 <style>
