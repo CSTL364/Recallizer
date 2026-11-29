@@ -26,7 +26,7 @@ jobs:
         run: exit 1
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.downgrade_test && '35ea99fdaaa1839a20d31a9a3c4d36698eb7bfbf' || 'v4-svelte' }}
+          ref: ${{ inputs.downgrade_test && '35ea99fdaaa1839a20d31a9a3c4d36698eb7bfbf' || (inputs.channel == 'public' && 'main' || 'dev') }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -53,9 +53,10 @@ jobs:
         env:
           OTA_CHANNEL: ${{ inputs.channel }}
           GH_TOKEN: ${{ github.token }}
+          SOURCE_BRANCH: ${{ inputs.channel == 'public' && 'main' || 'dev' }}
         run: |
           tag=recallizer-v4-ota
           if [ "$OTA_CHANNEL" = public ]; then tag=recallizer-v4-public-ota; fi
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target v4-svelte --title "Recallizer OTA ($OTA_CHANNEL)" --prerelease
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$SOURCE_BRANCH" --title "Recallizer OTA ($OTA_CHANNEL)" --prerelease
           gh release upload "$tag" bundle.zip --clobber
           gh release upload "$tag" manifest.json --clobber
