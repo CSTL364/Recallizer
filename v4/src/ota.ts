@@ -35,7 +35,7 @@ export async function checkUpdate(idle:()=>boolean,status:(s:string)=>void){
  status('Downloading update…');
  const bundle=await CapacitorUpdater.download({url:m.url,version:m.version,checksum:m.checksum});
  pending=bundle.id;
- status('Update ready. Return to Home to install.');
+ status('Update ready. Installs automatically when no session is active.');
  if(idle()){await CapacitorUpdater.set({id:pending});pending=undefined}
  }catch(e){status('Update unavailable; will retry.');console.warn('OTA',e)}finally{busy=false}
 }
