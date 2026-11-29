@@ -1,6 +1,6 @@
 # Recallizer
 
-**v4.0.0-alpha.27 — Public Alpha**
+**v4.0.0-alpha.35 — Public Alpha**
 
 Recallizer is an Android learning and memorization app with recall sessions, mathematics practice, progress tracking and seven appearance modes.
 
