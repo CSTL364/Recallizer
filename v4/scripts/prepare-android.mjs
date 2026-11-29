@@ -42,3 +42,21 @@ for(const dir of ['mipmap-anydpi-v26','mipmap-anydpi']){
  }
 }
 console.log('Android safe areas and launcher artwork prepared.');
+
+ // Keep Java namespace fixed; only the installed application identity changes.
+const channel=process.env.VITE_OTA_CHANNEL==='public'?'public':'dev';
+const appId='io.github.cstl364.recallizer'+(channel==='dev'?'.dev':'');
+const appName=channel==='dev'?'Recallizer Dev':'Recallizer';
+const gradle=path.join(v4,'android/app/build.gradle');
+let build=await readFile(gradle,'utf8');
+if(!/applicationId\s+["'][^"']+["']/.test(build))throw Error('Android applicationId not found');
+build=build.replace(/applicationId\s+["'][^"']+["']/,'applicationId "'+appId+'"');
+await writeFile(gradle,build);
+const strings=path.join(res,'values/strings.xml');
+let labels=await readFile(strings,'utf8');
+for(const key of ['app_name','title_activity_main','package_name','custom_url_scheme']){
+ const value=['app_name','title_activity_main'].includes(key)?appName:appId;
+ labels=labels.replace(new RegExp('(<string name="'+key+'">)[^<]*(</string>)'),'$1'+value+'$2');
+}
+await writeFile(strings,labels);
+console.log('Android '+channel+' identity: '+appId);
