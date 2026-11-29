@@ -1,8 +1,16 @@
 # Recallizer
 
-**v4.0.0-alpha.11 — Public Alpha**
+**v4.0.0-alpha.27 — Public Alpha**
 
 Recallizer is an Android learning and memorization app with recall sessions, mathematics practice, progress tracking and seven appearance modes.
+
+## Release highlights
+
+- Hold to complete groups with persistent undo.
+- Two-tap item reset and swipe-dismiss completion notifications.
+- Session exits return to Recall or Study.
+- Signed OTA updates install on idle dashboards.
+- In-app update history in Settings.
 
 ## Codebase
 
