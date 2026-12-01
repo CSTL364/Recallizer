@@ -1,7 +1,6 @@
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 const tag=import.meta.env.VITE_OTA_CHANNEL==='public'?'recallizer-v4-public-ota':'recallizer-v4-ota';
-const endpoint='https://api.github.com/repos/CSTL364/Recallizer/releases/tags/'+tag;
 const abi=1;
 let busy=false, pending:string|undefined;
 export async function applyPending(idle:()=>boolean){if(busy||!pending||!idle())return;busy=true;try{await CapacitorUpdater.set({id:pending});pending=undefined}catch(e){console.warn('OTA activation',e)}finally{busy=false}}
@@ -16,12 +15,8 @@ export async function checkUpdate(idle:()=>boolean,status:(s:string)=>void){
  try{
  if(pending){if(idle()){await CapacitorUpdater.set({id:pending});pending=undefined}return;}
  status('Checking for updates…');
- const release=await CapacitorHttp.get({url:endpoint,headers:{Accept:'application/vnd.github+json','Cache-Control':'no-cache'}});
- if(release.status!==200){status('No OTA release available.');return;}
- const asset=release.data?.assets?.find((a:any)=>a.name==='manifest.json');
- if(!asset){status('No update manifest available.');return;}
- const response=await CapacitorHttp.get({url:asset.browser_download_url+'?asset='+asset.id,headers:{'Cache-Control':'no-cache'}});
- if(response.status!==200){status('Could not fetch update manifest.');return;}
+ const response=await CapacitorHttp.get({url:'https://github.com/CSTL364/Recallizer/releases/download/'+tag+'/manifest.json?t='+Date.now(),headers:{'Cache-Control':'no-cache'}});
+ if(response.status!==200){status('Could not fetch update manifest (HTTP '+response.status+').');return;}
  const m=typeof response.data==='string'?JSON.parse(response.data):response.data;
  // Fail closed until a release signing key is provisioned.
  const key=import.meta.env.VITE_OTA_PUBLIC_KEY;
