@@ -1,6 +1,6 @@
 {
-  "name": "Recallizer",
-  "short_name": "Recallizer",
+  "name": "Mnema",
+  "short_name": "Mnema",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
