@@ -46,7 +46,7 @@ console.log('Android safe areas and launcher artwork prepared.');
  // Keep Java namespace fixed; only the installed application identity changes.
 const channel=process.env.VITE_OTA_CHANNEL==='public'?'public':'dev';
 const appId='io.github.cstl364.recallizer'+(channel==='dev'?'.dev':'');
-const appName=channel==='dev'?'Recallizer Dev':'Recallizer';
+const appName=channel==='dev'?'Mnema Dev':'Mnema';
 const gradle=path.join(v4,'android/app/build.gradle');
 let build=await readFile(gradle,'utf8');
 if(!/applicationId\s+["'][^"']+["']/.test(build))throw Error('Android applicationId not found');

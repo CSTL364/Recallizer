@@ -12,7 +12,7 @@ const native=Capacitor.isNativePlatform();
 const src='./legacy/index.html'+(native?'?native=1':'');
 onMount(()=>{const listener=native?App.addListener('backButton',()=>{const child=frame?.contentWindow as (Window & {recallizerNativeBack?:()=>boolean})|null;if(child?.recallizerNativeBack?.())void App.exitApp()}):null;const interval=native?setInterval(tick,300000):undefined;const activation=native?setInterval(()=>{if(ready)void applyPending(()=>frame?.contentWindow&&(frame.contentWindow as any).recallizerOTAIdle?.()===true)},1000):undefined;return()=>{clearInterval(activation);clearInterval(interval);void listener?.then(h=>h.remove())}});
 </script>
-<iframe bind:this={frame} {src} onload={loaded} title="Recallizer learning workspace"></iframe>
+<iframe bind:this={frame} {src} onload={loaded} title="Mnema learning workspace"></iframe>
 <style>
 :global(html),:global(body),:global(#app){margin:0;width:100%;height:100%;overflow:hidden;background:#14191e}iframe{display:block;border:0;width:100%;height:100%;height:100dvh}
 </style>
